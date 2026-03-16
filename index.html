@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang = "en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iniciar sesion</title>
+    <link rel="stylesheet" href="css/login.css">
+    <script src="javascript0/script.js" defer></script>
+
+</head>
+
+<body>
+    <div class="contenedor-principal">
+        <form id="formulario-login" novalidate>
+            <h2>Iniciar sesion</h2>
+
+            <div class="datos-entrada">
+                <label for="login-usuario">Usuario o correo</label>
+                <input type="text" id="login-usuario" placeholder="Ingresar Usuario" required minlength="4">
+                <span class="mensaje-error">Ingresa tu usuario o correo</span>
+            </div>
+
+            <div class="datos-entrada">
+                <label for="login-contrasena">Contrasena</label>
+                <input type="password" id="login-contrasena" required>
+                <span class="mensaje-error">La contrasena es obligatoria</span>
+            </div>
+
+            <button type="submit" id="botonlogin">Iniciar sesion</button>
+            <p class="switch-form">
+                No tienes cuenta?
+                <button type="button" id="ir-registro">Registrate</button>
+            </p>
+        </form>
+
+        <form id="formulario-registro" class="oculto" novalidate>
+            <h2>Crear cuenta</h2>
+
+            <div class="datos-entrada">
+                <label for="registro-usuario">Nombre de usuario</label>
+                <input type="text" id="registro-usuario" placeholder="Usuario" required minlength="4">
+                <span class="mensaje-error">El usuario debe tener al menos 4 caracteres</span>
+            </div>
+            <div class="datos-entrada">
+                <label for="registro-correo">Correo electronico</label>
+                <input type="email" id="registro-correo" name="correo" required>
+                <span class="mensaje-error">Por favor, introduce un correo electronico valido</span>
+            </div>
+
+            <div class="datos-entrada">
+                <label for="registro-contrasena">Contraseña</label>
+                <input type="password" id="registro-contrasena" required>
+                <span class="mensaje-error">Minimo 8 caracteres, incluyendo letras y numeros</span>
+                <div class="nivel-seguridad" id="nivelseguridad"></div>
+            </div>
+
+            <button type="submit" id="botonregistro">Registrarme</button>
+            <p class="switch-form">
+                Ya tienes cuenta?
+                <button type="button" id="ir-login">Inicia sesion</button>
+            </p>
+        </form>
+    </div>
+</body>
+</html>

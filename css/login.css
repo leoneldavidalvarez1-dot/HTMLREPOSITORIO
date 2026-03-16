@@ -1,0 +1,118 @@
+:root {
+    --color-principal: #6366f5;
+    --color-error: #ef4444;
+    --color-exitoso: #22c55e;
+    --color-fondo: #0f172a;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--color-fondo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 125vh;
+    margin: 0;
+}
+
+.contenedor-principal {
+    background-color: rgb(255, 255, 255, 0.10);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid rgb(255, 255, 255, 0.10);
+    width: 400px;
+    color: white;
+}
+.datos-entrada {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+input{
+    width: 100%;
+    padding: 10px;
+    background: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    color: #000000;
+    box-sizing: border-box;
+    transition: 0.3s ease;
+}
+
+input::placeholder {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* el truco: estilos basados en la validez*/
+input:focus {
+    outline: none;
+    border-color: var(--color-principal);
+}
+
+.campo-invalido {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.mensaje-error {
+    color: var(--color-error);
+    font-size: 0.75rem;
+    display: none;
+}
+
+.campo-invalido + .mensaje-error {
+    display: block;
+}
+
+.datos-entrada.mostrar-error .mensaje-error {
+    display: block;
+}
+
+input[data-tocado="true"]:invalid + .mensaje-error {
+    display: block;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: var(--color-principal);
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.switch-form {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.switch-form button {
+    background: transparent;
+    border: none;
+    color: var(--color-principal);
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0;
+}
+
+.oculto {
+    display: none;
+}
+
+.nivel-seguridad {
+    height: 4px;
+    width: 0%;
+    background: var(--color-error);
+    margin-top: 5px;
+    transition: 0.5s;
+}

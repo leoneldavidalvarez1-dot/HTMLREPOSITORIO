@@ -1,0 +1,222 @@
+/*   VARIABLES CSS   */
+:root {
+    --primary-color: #0a0a0a;
+    --secondary-color: #f2f2f2;
+    --accent-color: #1e90ff;
+    --card-bg: #111;
+    --text-light: #ffffff;
+}
+
+/*    RESET GENERAL     */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    line-height: 1.6;
+}
+
+/*    HEADER       */
+header {
+    text-align: center;
+    padding: 3.5rem 1rem 2.5rem;
+    background: black;
+}
+
+header h1 {
+    font-family: "Cinzel", serif;
+    font-size: 3rem;
+    color: var(--accent-color);
+    letter-spacing: 3px;
+}
+
+header p {
+    font-weight: 300;
+}
+
+/*   GRID PRINCIPAL   */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    padding: 2rem;
+}
+
+/*      HERO      */
+.hero {
+    grid-column: 1 / span 6;
+    background: var(--accent-color);
+    padding: 2rem 2rem;
+    text-align: center;
+    color: var(--text-light);
+    animation: fadeUp 1s ease forwards;
+}
+
+.hero h2 {
+    font-family: "Cinzel", serif;
+    font-size: 2rem;
+}
+
+/*  GALERIA  */
+.gallery {
+    grid-column: 1 / span 4;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+/*  CARDS */
+.card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    animation: fadeUp 1s ease forwards, float 4s ease-in-out infinite;
+    transition: 0.4s ease;
+}
+
+.card h3 {
+    font-family: "Cinzel", serif;
+    margin-bottom: 10px;
+    color: var(--accent-color);
+    line-height: 1.2;
+}
+
+/* Card grande */
+.card.large {
+    grid-column: span 4;
+}
+
+/* Card normal */
+.card:not(.large):not(.video-card) {
+    grid-column: span 2;
+}
+
+/* Traslape artistico */
+.card.overlap {
+    grid-column: 3 / span 3;
+    margin-top: -40px;
+}
+
+/* Hover efecto */
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--accent-color);
+}
+
+/*  IMAGENES */
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+    transition: 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+/* VIDEO */
+.video-card {
+    grid-column: span 6;
+}
+
+.video-card video {
+    width: 100%;
+    max-height: 300px;
+    height: auto;
+    object-fit: contain;
+    background: #000;
+    border-radius: 5px;
+    transition: 0.5s ease;
+}
+
+.video-card:hover video {
+    transform: none;
+}
+
+/*  ASIDE */
+aside {
+    grid-column: 5 / span 2;
+    background: var(--card-bg);
+    padding: 2rem;
+    border-left: 4px solid var(--accent-color);
+    animation: fadeUp 1s ease forwards;
+}
+
+/*   FOOTER  */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: black;
+    margin-top: 2rem;
+}
+
+/* ANIMACIONES  */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/*CELULAR (480px hacia abajo) */
+@media (max-width: 480px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .hero {
+        grid-column: 1 / -1;
+        padding: 2rem 1rem;
+    }
+
+    .gallery {
+        grid-column: 1 / -1;
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .card.large,
+    .card.overlap,
+    .card:not(.large):not(.video-card),
+    .video-card {
+        grid-column: 1 / -1;
+        margin-top: 0;
+    }
+
+    aside {
+        grid-column: 1 / -1;
+    }
+}
